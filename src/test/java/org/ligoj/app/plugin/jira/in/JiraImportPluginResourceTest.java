@@ -50,7 +50,7 @@ class JiraImportPluginResourceTest extends AbstractJiraImportPluginResourceTest 
 	void testUploadBrokenHistory() throws IOException {
 		final var input = new ClassPathResource("csv/upload/broken-history.csv").getInputStream();
 		MatcherUtil.assertThrows(Assertions.assertThrows(ValidationJsonException.class, () -> resource.upload(input, ENCODING, subscription,
-				UploadMode.PREVIEW)), "date", "Broken history for issue 2(id=2) Sat Mar 01 12:01:00 CET 2014 and 1.3.2014 12:00:59");
+				UploadMode.PREVIEW)), "date", "Broken history for issue 2(id=2) " + getDate(2014, 3, 1, 12, 1, 0) + " and 1.3.2014 12:00:59");
 	}
 
 	@Test

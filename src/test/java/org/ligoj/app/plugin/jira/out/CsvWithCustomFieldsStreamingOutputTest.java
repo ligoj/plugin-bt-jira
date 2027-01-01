@@ -199,7 +199,7 @@ class CsvWithCustomFieldsStreamingOutputTest {
 				+ ";created;createdTimestamp;reporter;assignee;dueDate;dueDateTimestamp"
 				+ ";timeSpent(s);timeEstimate(s);timeEstimateInit(s);parent;components;CF1;CF2;CF3;CF4;#Open", lines.get(0));
 		Assertions.assertTrue(lines.get(1).startsWith("1000;I1;1;OPEN;1;Bug;1;Critical;1;Fixed;20"));
-		Assertions.assertTrue(lines.get(1).endsWith(";R1;A11;;;;;;1001;C1;\"V2\";;\"V2b,V2c\";#INVALID,#INVALID;0"));
+		Assertions.assertTrue(lines.get(1).endsWith(";R1;A11;;;;;;1001;C1;\"V2\";;\"V2b,V2c\";#INVALID;0"));
 		Assertions.assertTrue(lines.get(2).startsWith("1002;I2;1;OPEN;1;Bug;1;Critical;1;Fixed;20"));
 		Assertions.assertTrue(lines.get(2).endsWith(";R2;A21;;;;;;;C1,C2;;;;;0"));
 	}

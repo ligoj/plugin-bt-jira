@@ -126,13 +126,13 @@ class JiraExportPluginResourceTest extends AbstractJiraDataTest {
 				Assertions.assertEquals(1, issue.getResolution());
 				Assertions.assertEquals("Fixed", issue.getResolutionText());
 				Assertions.assertEquals(getDate(2009, 3, 23, 15, 26, 43), issue.getCreated());
-				Assertions.assertEquals(1237818403000L, issue.getCreatedTimestamp());
+				Assertions.assertEquals(getDate(2009, 3, 23, 15, 26, 43).getTime(), issue.getCreatedTimestamp());
 				Assertions.assertEquals(getDate(2009, 3, 24, 0, 0, 0), issue.getDueDate());
-				Assertions.assertEquals(1237849200000L, issue.getDueDateTimestamp());
+				Assertions.assertEquals(getDate(2009, 3, 24, 0, 0, 0).getTime(), issue.getDueDateTimestamp());
 				Assertions.assertEquals("4946:33:17", issue.getSlaLivraison());
 				Assertions.assertEquals(17807597000L, issue.getSlaLivraisonMs());
 				Assertions.assertEquals(getDate(2009, 3, 24, 0, 0, 0), issue.getSlaRevisedDueDate());
-				Assertions.assertEquals(1237849200000L, issue.getSlaRevisedDueDateTimestamp());
+				Assertions.assertEquals(getDate(2009, 3, 24, 0, 0, 0).getTime(), issue.getSlaRevisedDueDateTimestamp());
 				Assertions.assertEquals(1, issue.getNbClosed());
 				Assertions.assertEquals(1, issue.getNbOpen());
 				Assertions.assertEquals(1, issue.getNbResolved());
@@ -156,12 +156,12 @@ class JiraExportPluginResourceTest extends AbstractJiraDataTest {
 		checkIssue174Base(issue);
 		Assertions.assertEquals(getDate(2009, 12, 5, 0, 0, 0), issue.getDueDate()); // Due
 		// date is a Saturday -> Monday
-		Assertions.assertEquals(1259967600000L, issue.getDueDateTimestamp());
+		Assertions.assertEquals(getDate(2009, 12, 5, 0, 0, 0).getTime(), issue.getDueDateTimestamp());
 		Assertions.assertEquals("28:37:25", issue.getSlaLivraison());
 		Assertions.assertEquals(103045000, issue.getSlaLivraisonMs());
 		Assertions.assertEquals(getDate(2009, 12, 7, 9, 0, 4), issue.getSlaRevisedDueDate()); // Paused
 		// 4 seconds, starting from 9:00:00
-		Assertions.assertEquals(1260172804000L, issue.getSlaRevisedDueDateTimestamp());
+		Assertions.assertEquals(getDate(2009, 12, 7, 9, 0, 4).getTime(), issue.getSlaRevisedDueDateTimestamp());
 		Assertions.assertEquals(0, issue.getNbInProgress());
 		Assertions.assertEquals(0, issue.getNbAssigned());
 	}
@@ -193,7 +193,7 @@ class JiraExportPluginResourceTest extends AbstractJiraDataTest {
 		Assertions.assertEquals(1, issue.getResolution());
 		Assertions.assertEquals("Fixed", issue.getResolutionText());
 		Assertions.assertEquals(getDate(2009, 3, 23, 15, 26, 43), issue.getCreated());
-		Assertions.assertEquals(1237818403000L, issue.getCreatedTimestamp());
+		Assertions.assertEquals(getDate(2009, 3, 23, 15, 26, 43).getTime(), issue.getCreatedTimestamp());
 		Assertions.assertEquals("Mise à disposition d un update site pour RSM 7.0.0.4", issue.getSummary());
 	}
 
@@ -216,12 +216,14 @@ class JiraExportPluginResourceTest extends AbstractJiraDataTest {
 				header);
 		String lastLine = inputStreamReader.readLine();
 		Assertions.assertTrue(lastLine.startsWith(
-				"11432;MDA-1;6;CLOSED;1;Bug;3;Major;1;Fixed;2009/03/23 15:26:43;1237818403000;fdaugan;fdaugan;2009/03/24 00:00:00;1237849200000;12951;11951;10951;15114;;;;;;;;"));
+				"11432;MDA-1;6;CLOSED;1;Bug;3;Major;1;Fixed;2009/03/23 15:26:43;" + getDate(2009, 3, 23, 15, 26, 43).getTime()
+						+ ";fdaugan;fdaugan;2009/03/24 00:00:00;" + getDate(2009, 3, 24, 0, 0, 0).getTime() + ";12951;11951;10951;15114;;;;;;;;"));
 		for (var i = 8; i-- > 0; ) {
 			lastLine = inputStreamReader.readLine();
 		}
 		Assertions.assertTrue(lastLine.startsWith(
-				"12706;MDA-41;1;OPEN;2;New Feature;4;Minor;;;2009/07/09 08:45:33;1247121933000;xeo;fdaugan;;;;;;;Javascript,Java;\"V1.0\";1,25;\"Value\";;2014/01/30 16:57:00;\"E,A\";"));
+				"12706;MDA-41;1;OPEN;2;New Feature;4;Minor;;;2009/07/09 08:45:33;" + getDate(2009, 7, 9, 8, 45, 33).getTime()
+						+ ";xeo;fdaugan;;;;;;;Javascript,Java;\"V1.0\";1,25;\"Value\";;2014/01/30 16:57:00;\"E,A\";"));
 		Assertions.assertTrue(lastLine.endsWith(";0;1;1;2;1;0"));
 	}
 
@@ -235,20 +237,20 @@ class JiraExportPluginResourceTest extends AbstractJiraDataTest {
 		final var header = inputStreamReader.readLine();
 		Assertions.assertEquals("issueid;key;author;from;to;fromText;toText;date;dateTimestamp", header);
 		var lastLine = inputStreamReader.readLine();
-		Assertions.assertEquals("11432;MDA-1;fdaugan;;1;;OPEN;2009/03/23 15:26:43;1237818403000", lastLine);
+		Assertions.assertEquals("11432;MDA-1;fdaugan;;1;;OPEN;2009/03/23 15:26:43;" + getDate(2009, 3, 23, 15, 26, 43).getTime(), lastLine);
 		lastLine = inputStreamReader.readLine();
-		Assertions.assertEquals("11437;MDA-4;xeo;;1;;OPEN;2009/03/23 16:23:31;1237821811000", lastLine);
+		Assertions.assertEquals("11437;MDA-4;xeo;;1;;OPEN;2009/03/23 16:23:31;" + getDate(2009, 3, 23, 16, 23, 31).getTime(), lastLine);
 		inputStreamReader.readLine();
-		inputStreamReader.readLine();
-		inputStreamReader.readLine();
-		lastLine = inputStreamReader.readLine();
-		Assertions.assertEquals("11535;MDA-8;chat;;1;;OPEN;2009/04/01 14:20:29;1238588429000", lastLine);
 		inputStreamReader.readLine();
 		inputStreamReader.readLine();
 		lastLine = inputStreamReader.readLine();
-		Assertions.assertEquals("11535;MDA-8;fdaugan;1;10024;OPEN;ASSIGNED;2009/04/09 09:45:16;1239263116000", lastLine);
+		Assertions.assertEquals("11535;MDA-8;chat;;1;;OPEN;2009/04/01 14:20:29;" + getDate(2009, 4, 1, 14, 20, 29).getTime(), lastLine);
+		inputStreamReader.readLine();
+		inputStreamReader.readLine();
 		lastLine = inputStreamReader.readLine();
-		Assertions.assertEquals("11535;MDA-8;fdaugan;10024;3;ASSIGNED;IN PROGRESS;2009/04/09 09:45:30;1239263130000", lastLine);
+		Assertions.assertEquals("11535;MDA-8;fdaugan;1;10024;OPEN;ASSIGNED;2009/04/09 09:45:16;" + getDate(2009, 4, 9, 9, 45, 16).getTime(), lastLine);
+		lastLine = inputStreamReader.readLine();
+		Assertions.assertEquals("11535;MDA-8;fdaugan;10024;3;ASSIGNED;IN PROGRESS;2009/04/09 09:45:30;" + getDate(2009, 4, 9, 9, 45, 30).getTime(), lastLine);
 	}
 
 	@Test
@@ -308,7 +310,7 @@ class JiraExportPluginResourceTest extends AbstractJiraDataTest {
 		Assertions.assertEquals(1, issue.getResolution());
 		Assertions.assertEquals("Fixed", issue.getResolutionText());
 		Assertions.assertEquals(getDate(2009, 3, 23, 15, 26, 43), issue.getCreated());
-		Assertions.assertEquals(1237818403000L, issue.getCreatedTimestamp());
+		Assertions.assertEquals(getDate(2009, 3, 23, 15, 26, 43).getTime(), issue.getCreatedTimestamp());
 		Assertions.assertNull(issue.getSlaLivraison());
 		Assertions.assertEquals(0, issue.getSlaLivraisonMs());
 		Assertions.assertEquals(0, issue.getNbInProgress());
@@ -329,7 +331,7 @@ class JiraExportPluginResourceTest extends AbstractJiraDataTest {
 		Assertions.assertEquals(6, issue.getStatus());
 		Assertions.assertEquals("CLOSED", issue.getStatusText());
 		Assertions.assertEquals(getDate(2009, 11, 30, 14, 59, 11), issue.getCreated());
-		Assertions.assertEquals(1259589551000L, issue.getCreatedTimestamp());
+		Assertions.assertEquals(getDate(2009, 11, 30, 14, 59, 11).getTime(), issue.getCreatedTimestamp());
 		Assertions.assertEquals(1, issue.getNbClosed());
 		Assertions.assertEquals(1, issue.getNbOpen());
 		Assertions.assertEquals(1, issue.getNbResolved());
